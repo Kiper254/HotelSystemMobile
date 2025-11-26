@@ -27,11 +27,11 @@ class MainActivity : AppCompatActivity() {
     private val bookings = mutableListOf<Booking>()
     private lateinit var adapter: BookingAdapter
     private val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+    private var nextId = 4
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-
 
         bookings.addAll(
             listOf(
@@ -60,13 +60,60 @@ class MainActivity : AppCompatActivity() {
 
         editSearchName.addTextChangedListener(watcher)
         editSearchRoom.addTextChangedListener(watcher)
+
+        val inputName = findViewById<EditText>(R.id.inputGuestName)
+        val inputRoom = findViewById<EditText>(R.id.inputRoomNumber)
+        val inputArrival = findViewById<EditText>(R.id.inputArrivalDate)
+        val inputDeparture = findViewById<EditText>(R.id.inputDepartureDate)
+        val btnAdd = findViewById<Button>(R.id.btnAddBooking)
+
+        btnAdd.setOnClickListener {
+            val name = inputName.text.toString().trim()
+            val room = inputRoom.text.toString().trim()
+            val arrivalStr = inputArrival.text.toString().trim()
+            val departureStr = inputDeparture.text.toString().trim()
+
+            if (name.isEmpty() || room.isEmpty() || arrivalStr.isEmpty() || departureStr.isEmpty()) {
+                Toast.makeText(this, "Wypełnij wszystkie pola", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            try {
+                val arrivalDate = sdf.parse(arrivalStr)
+                val departureDate = sdf.parse(departureStr)
+
+                if (arrivalDate == null || departureDate == null) {
+                    Toast.makeText(this, "Niepoprawny format daty (yyyy-MM-dd)", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                if (departureDate.before(arrivalDate)) {
+                    Toast.makeText(this, "Data wyjazdu musi być po dacie przyjazdu", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+
+                val newBooking = Booking(nextId++, name, room, arrivalDate, departureDate)
+                bookings.add(newBooking)
+                filterBookings(editSearchName.text.toString(), editSearchRoom.text.toString())
+
+
+                inputName.text.clear()
+                inputRoom.text.clear()
+                inputArrival.text.clear()
+                inputDeparture.text.clear()
+
+                Toast.makeText(this, "Rezerwacja dodana", Toast.LENGTH_SHORT).show()
+
+            } catch (e: Exception) {
+                Toast.makeText(this, "Błąd przy parsowaniu daty", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun filterBookings(nameFilter: String, roomFilter: String) {
         val filtered = bookings.filter {
             it.active &&
-            it.guestName.contains(nameFilter, ignoreCase = true) &&
-            it.roomNumber.contains(roomFilter, ignoreCase = true)
+                    it.guestName.contains(nameFilter, ignoreCase = true) &&
+                    it.roomNumber.contains(roomFilter, ignoreCase = true)
         }
         adapter.updateList(filtered)
     }
@@ -95,7 +142,7 @@ class MainActivity : AppCompatActivity() {
             holder.btnCancel.setOnClickListener {
                 booking.active = false
                 filterBookings("", "")
-                Toast.makeText(this@MainActivity, "Booking cancelled", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, "Rezerwacja anulowana", Toast.LENGTH_SHORT).show()
             }
         }
 

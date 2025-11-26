@@ -12,13 +12,14 @@
         android:id="@+id/editSearchName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Search by Guest Name" />
+        android:hint="Wyszukaj po imieniu" />
 
     <EditText
         android:id="@+id/editSearchRoom"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Search by Room Number" />
+        android:hint="Wyszukaj po numerze pokoju" />
+
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewBookings"
@@ -27,5 +28,47 @@
         android:layout_weight="1"
         android:paddingTop="8dp"
         android:clipToPadding="false" />
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Dodaj nową rezerwację"
+        android:textStyle="bold"
+        android:paddingTop="8dp" />
+
+    <EditText
+        android:id="@+id/inputGuestName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Imię i nazwisko" />
+
+    <EditText
+        android:id="@+id/inputRoomNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Numer pokoju"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/inputArrivalDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Data przyjazdu (rrrr-mm-dd)"
+        android:inputType="date" />
+
+    <EditText
+        android:id="@+id/inputDepartureDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Data wyjazdu (rrrr-mm-dd)"
+        android:inputType="date" />
+
+    <Button
+        android:id="@+id/btnAddBooking"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Dodaj rezerwację"
+        android:layout_marginTop="8dp" />
 
 </LinearLayout>
